@@ -48,8 +48,8 @@ buttons.forEach(value =>{
     })
 })
 
-const Equal = document.querySelector("#Result")
-Equal.addEventListener("click", function(e){
+const equal = document.querySelector("#result")
+equal.addEventListener("click", function(e){
     const display = document.querySelector(".display")
     const text = display.textContent
     let textArray = text.split(" ")
@@ -58,4 +58,10 @@ Equal.addEventListener("click", function(e){
     secondNumber = textArray[2]
     const operationResult = operate(firstNumber,operator, secondNumber)
     display.textContent = `${operationResult} `
+})
+
+const clear = document.querySelector("#clear")
+clear.addEventListener("click", function(e){
+    const display = document.querySelector(".display")
+    display.textContent = ""
 })
