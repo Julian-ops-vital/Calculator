@@ -1,0 +1,31 @@
+.container{
+    padding-top: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-self: center;
+    height: 300px;
+    width: 300px;
+}
+
+
+.display{
+    justify-content:end;
+    border: 1px solid black;
+    padding: 5px;
+    flex: 1;
+}
+
+.buttons{
+    display: flex;
+    flex-direction: column;
+    flex: 4;
+}
+
+.buttons div{
+    display: flex;
+    flex: 1;
+}
+
+.buttons div button{
+    flex: 1;
+}
