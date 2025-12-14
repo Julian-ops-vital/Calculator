@@ -37,3 +37,11 @@ const operate = function(first, operator, second){
 }
 
 let firstNumber, operator, secondNumber
+
+const buttons = document.querySelectorAll(".button")
+buttons.forEach(value =>{
+    value.addEventListener("click", function(e){
+        const display = document.querySelector(".display")
+        display.append(e.target.id)
+    })
+})

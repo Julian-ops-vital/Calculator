@@ -16,17 +16,17 @@
     flex: 1;
 }
 
-.buttons{
+.keyboard{
     display: flex;
     flex-direction: column;
     flex: 4;
 }
 
-.buttons div{
+.keyboard div{
     display: flex;
     flex: 1;
 }
 
-.buttons div button{
+.keyboard div button{
     flex: 1;
 }
