@@ -9,7 +9,8 @@
 
 
 .display{
-    justify-content:end;
+    align-content: end;
+    text-align: end;
     border: 1px solid black;
     padding: 5px;
     flex: 1;
