@@ -1,9 +1,9 @@
 const add = function (a, b){
-    return a + b
+    return parseInt(a) + parseInt(b)
 }
 
 const substract = function(a, b){
-    return a - b
+    return +a - +b
 }
 
 const multiply = function(a, b){
@@ -36,12 +36,26 @@ const operate = function(first, operator, second){
     return result
 }
 
-let firstNumber, operator, secondNumber
+let firstNumber = 0;
+let operator;
+let secondNumber = 0;
 
 const buttons = document.querySelectorAll(".button")
 buttons.forEach(value =>{
     value.addEventListener("click", function(e){
         const display = document.querySelector(".display")
-        display.append(e.target.id)
+        display.append(`${e.target.id} `)
     })
+})
+
+const Equal = document.querySelector("#Result")
+Equal.addEventListener("click", function(e){
+    const display = document.querySelector(".display")
+    const text = display.textContent
+    let textArray = text.split(" ")
+    firstNumber = textArray[0]
+    operator = textArray[1]
+    secondNumber = textArray[2]
+    const operationResult = operate(firstNumber,operator, secondNumber)
+    display.textContent = `${operationResult} `
 })
