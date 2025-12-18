@@ -30,3 +30,7 @@
 .keyboard div button{
     flex: 1;
 }
+
+.selected {
+    background-color: blue;
+}

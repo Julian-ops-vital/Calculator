@@ -36,36 +36,67 @@ const operate = function(firstNum, operator, secondNum){
     return result
 }
 
-let firstNumber = "";
+//Remove the highlight of previous operator selected
+const restartOperatorBackground = function(){
+    const operatorButtons = document.querySelectorAll(".button-operator")
+    operatorButtons.forEach(value =>{
+        value.classList.remove("selected")
+    })
+}
+
+const display = document.querySelector(".display")
+let typedNumber = "";
 let operator;
-let secondNumber = "";
+let storedNumber = "";
 
 //Set listener in button so it can be displayed
-const buttons = document.querySelectorAll(".button")
-buttons.forEach(value =>{
+const numberButtons = document.querySelectorAll(".button-number")
+numberButtons.forEach(value =>{
     value.addEventListener("click", function(e){
-        const display = document.querySelector(".display")
+        //Shows the typed number in the display
         display.append(`${e.target.id}`)
+
+        //Saves the typed number in variable
+        typedNumber +=`${e.target.id}`
+        restartOperatorBackground()
     })
-}).'
+})
+
+const operatorButtons = document.querySelectorAll(".button-operator")
+operatorButtons.forEach(value =>{
+    value.addEventListener("click", function(e){
+        restartOperatorBackground()
+
+        //Saves the operator in the variable
+        operator = e.target.id
+        storedNumber = typedNumber
+
+        //Highlight the current operator selected
+        value.classList.toggle("selected")
+    })
+})
+
 
 //Set listener in equal button to realize the operation
 const equal = document.querySelector("#result")
 equal.addEventListener("click", function(){
     const display = document.querySelector(".display")
     const text = display.textContent
-    let textArray = text.split(/[\-\+\*\/]/)
-    let symbolArray = text.split(/[0-9.]/).filter(item => item.length > 0)
-    firstNumber = textArray[0]
-    secondNumber = textArray[1]
-    operator = symbolArray[0]
-    const operationResult = operate(firstNumber,operator, secondNumber)
+    const operationResult = operate(storedNumber,operator, typedNumber)
     display.textContent = `${operationResult}`
+    restartOperatorBackground()
 })
 
 //Set listener in clear button to clear the display
 const clear = document.querySelector("#clear")
 clear.addEventListener("click", function(){
     const display = document.querySelector(".display")
+    //Clear the display
     display.textContent = ""
+
+    //Clear all the variables(numbers)
+    typedNumber = ""
+    storedNumber = ""
+
+    restartOperatorBackground()
 })
