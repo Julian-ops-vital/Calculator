@@ -1,25 +1,27 @@
 const add = function (a, b){
-    return parseInt(a) + parseInt(b)
+    return (a + b)
 }
 
 const substract = function(a, b){
-    return +a - +b
+    return a - b
 }
 
 const multiply = function(a, b){
-    return a * b
+    return (a * b)
 }
 
 const divide = function(a, b){
     if (b == 0){
         return "ERROR"
     }else{
-        return a / b
+        return (a / b)
     }
 }
 
 const operate = function(firstNum, operator, secondNum){
     let result 
+    firstNum = Number(firstNum)
+    secondNum = Number(secondNum)
     switch (operator){
         case "+":
             result = add(firstNum, secondNum)
@@ -36,6 +38,9 @@ const operate = function(firstNum, operator, secondNum){
         default:
             result: "Error"
             break
+    }
+    if(result % 1 !== 0){
+        result = result.toFixed(5)
     }
     return result
 }
