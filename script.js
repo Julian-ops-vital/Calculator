@@ -11,7 +11,11 @@ const multiply = function(a, b){
 }
 
 const divide = function(a, b){
-    return a / b
+    if (b == 0){
+        return "ERROR"
+    }else{
+        return a / b
+    }
 }
 
 const operate = function(firstNum, operator, secondNum){
@@ -48,17 +52,26 @@ const display = document.querySelector(".display")
 let typedNumber = "";
 let operator;
 let storedNumber = "";
+let isANumberStored = false
 
 //Set listener in button so it can be displayed
 const numberButtons = document.querySelectorAll(".button-number")
 numberButtons.forEach(value =>{
     value.addEventListener("click", function(e){
+        if(!isANumberStored){
+            //Saves the typed number in variable
+            typedNumber +=`${e.target.id}`
+            restartOperatorBackground()
+        }else{
+            display.textContent = ""
+            typedNumber = ""
+            typedNumber +=`${e.target.id}`
+            isANumberStored = false
+        }
+
         //Shows the typed number in the display
         display.append(`${e.target.id}`)
 
-        //Saves the typed number in variable
-        typedNumber +=`${e.target.id}`
-        restartOperatorBackground()
     })
 })
 
@@ -66,10 +79,11 @@ const operatorButtons = document.querySelectorAll(".button-operator")
 operatorButtons.forEach(value =>{
     value.addEventListener("click", function(e){
         restartOperatorBackground()
-
+        
         //Saves the operator in the variable
         operator = e.target.id
         storedNumber = typedNumber
+        isANumberStored = true
 
         //Highlight the current operator selected
         value.classList.toggle("selected")
@@ -80,11 +94,14 @@ operatorButtons.forEach(value =>{
 //Set listener in equal button to realize the operation
 const equal = document.querySelector("#result")
 equal.addEventListener("click", function(){
-    const display = document.querySelector(".display")
-    const text = display.textContent
-    const operationResult = operate(storedNumber,operator, typedNumber)
-    display.textContent = `${operationResult}`
     restartOperatorBackground()
+    //Realize the operation
+    const operationResult = operate(storedNumber,operator, typedNumber)
+    //Shows the result
+    display.textContent = `${operationResult}`
+    //Saves variables
+    typedNumber = operationResult
+    isANumberStored = true
 })
 
 //Set listener in clear button to clear the display
