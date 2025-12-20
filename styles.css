@@ -1,19 +1,50 @@
+:root{
+    --Jet-Black: #051f20;
+    --Evergreen: #0b2b26;
+    --Pine-Teal: #265347;
+    --Muted-Teal: #8eb69b;
+    --Honeydew: #daf1de;
+}
+
+body{
+    background-color: var(--Jet-Black);
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
 .container{
-    padding-top: 100px;
+    background-color: var(--Evergreen);
     display: flex;
     flex-direction: column;
     justify-self: center;
-    height: 300px;
-    width: 300px;
+    border: 2px solid var(--Honeydew);
+    width: 335px;
+    padding: 15px;
+    gap: 5px;
+    border-radius: 5px;
 }
 
-
-.display{
-    align-content: end;
-    text-align: end;
-    border: 1px solid black;
-    padding: 5px;
+.screen{
+    box-sizing: border-box;
+    background-color: var(--Pine-Teal);
+    flex-direction: column;
+    align-content: center;
+    width: 100%;
+    min-height: 100px;
+    padding: 10px;
+    border-radius: 10px;
     flex: 1;
+}
+.display{
+    font-size: 30px;
+    font-weight: bolder;
+    text-align: end;
+    padding: 5px;
+    min-height: 100%;
 }
 
 .keyboard{
