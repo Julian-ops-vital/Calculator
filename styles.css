@@ -21,10 +21,10 @@ body{
     display: flex;
     flex-direction: column;
     justify-self: center;
-    border: 2px solid var(--Honeydew);
+    border: 2px solid #daf1de69;
     width: 335px;
     padding: 15px;
-    gap: 5px;
+    gap: 10px;
     border-radius: 5px;
 }
 
@@ -39,7 +39,9 @@ body{
     border-radius: 10px;
     flex: 1;
 }
+
 .display{
+    color: var(--Honeydew);
     font-size: 30px;
     font-weight: bolder;
     text-align: end;
@@ -51,17 +53,45 @@ body{
     display: flex;
     flex-direction: column;
     flex: 4;
+    gap: 10px;
 }
 
-.keyboard div{
+.keyboard .button-row{
     display: flex;
     flex: 1;
+    gap: 10px;
 }
 
-.keyboard div button{
+.keyboard div.button-row button{
     flex: 1;
+    padding: 15px;
+    font-size: 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: var(--Muted-Teal);
+    color: var(--Jet-Black);
+    box-shadow: 5px 5px var(--Jet-Black);
+    font-weight: bold;
+    transition: background-color 0.3s;
 }
 
-.selected {
-    background-color: blue;
+.keyboard div.button-row button:hover{
+    flex: 1;
+    padding: 15px;
+    font-size: 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: var(--Pine-Teal);
+    color: var(--Honeydew);
+    box-shadow: 5px 5px var(--Jet-Black);
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+
+
+.keyboard div.button-row button.selected {
+    background-color: var(--Honeydew);
 }
